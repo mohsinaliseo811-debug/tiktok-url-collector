@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohsin Ali 138</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#1e3c72,#2a5298);
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:95%;
+  max-width:420px;
+  background:rgba(0,0,0,0.4);
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+h1,h2{
+  text-align:center;
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:6px;
+  font-size:15px;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border:none;
+  border-radius:6px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.notice{
+  font-size:13px;
+  margin-top:6px;
+  opacity:0.9;
+}
+
+.top-message{
+  background:#00c853;
+  padding:10px;
+  text-align:center;
+  border-radius:6px;
+  margin-bottom:15px;
+  display:none;
+  font-size:14px;
+}
+
+#mainPage{
+  display:none;
+}
+
+.btn-likes{ background:#ff0050; color:#fff; }
+.btn-comments{ background:#ff9800; color:#fff; }
+.btn-views{ background:#00bcd4; color:#fff; }
+
+button.active{
+  background:#4caf50 !important;
+}
+
+@media(max-width:480px){
+  .container{
+    padding:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- SIGNUP PAGE -->
+<div id="signupPage">
+  <h2>Sign Up</h2>
+  <input type="text" id="username" placeholder="Enter Username" required>
+  <input type="password" id="password" placeholder="Enter Password" required>
+  <button onclick="signup()">Sign Up</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage">
+  <div class="top-message" id="topMessage">
+    We will send you likes in 1-3 hours
+  </div>
+
+  <h1>Mohsin Ali 138</h1>
+
+  <input type="text" id="tiktokUrl" placeholder="Enter TikTok URL">
+
+  <button class="btn-likes" onclick="submitAction('Likes', this)">
+    Get Likes
+  </button>
+  <div class="notice">Likes 100 free daily</div>
+
+  <button class="btn-comments" onclick="submitAction('Comments', this)">
+    Get Comments
+  </button>
+  <div class="notice">Comments will be updated soon</div>
+
+  <button class="btn-views" onclick="submitAction('Views', this)">
+    Get Views
+  </button>
+  <div class="notice">Views 300 free daily</div>
+
+</div>
+
+</div>
+
+<script>
+let currentUser = "";
+
+// SIGNUP FUNCTION
+function signup(){
+  let user = document.getElementById("username").value;
+  let pass = document.getElementById("password").value;
+
+  if(user === "" || pass === ""){
+    alert("Please enter username and password");
+    return;
+  }
+
+  currentUser = user;
+
+  document.getElementById("signupPage").style.display="none";
+  document.getElementById("mainPage").style.display="block";
+}
+
+// SUBMIT FUNCTION
+function submitAction(action, btn){
+
+  let url = document.getElementById("tiktokUrl").value;
+
+  if(url === ""){
+    alert("Please enter TikTok URL");
+    return;
+  }
+
+  // Remove active class from all buttons
+  document.querySelectorAll("button").forEach(b=>b.classList.remove("active"));
+
+  // Add active to clicked button
+  btn.classList.add("active");
+
+  // Show top notice
+  let message = document.getElementById("topMessage");
+  message.style.display="block";
+
+  // Send Data to Google Sheet
+  fetch("https://script.google.com/macros/s/AKfycbw3BDdb8Yj4ef_G36FVY8RwAVwBxneLaYT8PkUdEpjNvkRyfyDbl79pDYZM58-MVWmDRQ/exec", {
+    method: "POST",
+    body: JSON.stringify({
+      username: currentUser,
+      tiktokUrl: url,
+      action: action
+    })
+  })
+  .then(response => console.log("Success"))
+  .catch(error => console.error("Error:", error));
+
+}
+</script>
+
+</body>
+</html>
